@@ -1,0 +1,178 @@
+
+.hidden {
+    display: none;
+}
+
+h2 {
+    color: #f5c542;
+    margin-bottom: 20px;
+}
+
+#languageMenu button {
+    display: block;
+    width: 250px;
+    margin: 12px auto;
+}
+
+.back-button {
+    background-color: #555577;
+    margin-top: 15px !important;
+}
+
+
+/* ARENA GAME */
+
+.battle-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin: 25px auto;
+    max-width: 600px;
+}
+
+.fighter {
+    flex: 1;
+}
+
+.fighter h3 {
+    margin-bottom: 8px;
+    color: #f5c542;
+}
+
+.health-bar {
+    width: 100%;
+    height: 18px;
+    background-color: #444;
+    border: 2px solid white;
+    overflow: hidden;
+}
+
+.health-fill {
+    width: 100%;
+    height: 100%;
+    background-color: #38c96b;
+}
+
+.enemy-fill {
+    background-color: #e85d5d;
+}
+
+.battle-field {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #25253d;
+    border: 3px solid #555577;
+    padding: 30px 15px;
+    margin: 20px auto;
+    max-width: 650px;
+    min-height: 180px;
+}
+
+.character {
+    text-align: center;
+}
+
+.sprite {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.character p {
+    color: white;
+    font-weight: bold;
+}
+
+.vs {
+    color: #f5c542;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.letter-area {
+    margin-top: 25px;
+}
+
+.letter-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.letter-tile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 50px;
+    background-color: #f5c542;
+    color: #151525;
+    font-size: 23px;
+    font-weight: bold;
+    border: 3px solid #d49e25;
+}
+
+#timerText {
+    color: #ff7777;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+#arenaMessage {
+    color: #7ee787;
+    margin-top: 12px;
+}
+
+@media (max-width: 500px) {
+    .battle-info {
+        gap: 15px;
+    }
+
+    .battle-field {
+        padding: 20px 8px;
+    }
+
+    .sprite {
+        font-size: 40px;
+    }
+}
+
+/* WORD BUILDING */
+.selected-word {
+    min-height: 50px;
+    max-width: 400px;
+    margin: 15px auto;
+    padding: 12px;
+    background-color: #25253d;
+    border: 2px solid #f5c542;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.word-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px;
+}
+
+.word-buttons button {
+    padding: 10px 18px;
+    font-size: 14px;
+}
+
+.letter-tile {
+    cursor: pointer;
+    user-select: none;
+}
+
+.letter-tile.used {
+    opacity: 0.3;
+    cursor: not-allowed;
+}

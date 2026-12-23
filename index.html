@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Warriors</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="menu-container">
+
+        <!-- MAIN MENU -->
+        <section id="mainMenu">
+            <h1>TYPING WARRIORS</h1>
+            <p class="subtitle">Build Words, Defeat Enemies!</p>
+
+            <button id="playButton">PLAY GAME</button>
+        </section>
+
+        <!-- LANGUAGE MENU -->
+        <section id="languageMenu" class="hidden">
+            <h2>SELECT LANGUAGE</h2>
+            <p class="subtitle">Choose your language</p>
+
+            <button id="indonesiaButton">BAHASA INDONESIA</button>
+            <button id="englishButton">ENGLISH</button>
+
+            <p>
+                <button id="backButton" class="back-button">BACK</button>
+            </p>
+        </section>
+
+        <!-- GAME SCREEN -->
+        
+<!-- GAME SCREEN -->
+    <section id="gameScreen" class="hidden">
+
+        <h2 id="gameTitle">ARENA 1</h2>
+
+        <div class="battle-info">
+
+            <div class="fighter">
+                <h3>PLAYER</h3>
+                <div class="health-bar">
+                    <div id="playerHealth" class="health-fill"></div>
+                </div>
+                <p id="playerHpText">100 / 100 HP</p>
+            </div>
+
+            <div class="fighter">
+                <h3>ENEMY</h3>
+                <div class="health-bar">
+                    <div id="enemyHealth" class="health-fill enemy-fill"></div>
+                </div>
+                <p id="enemyHpText">100 / 100 HP</p>
+            </div>
+
+        </div>
+
+        <div class="battle-field">
+
+            <div class="character">
+                <div class="sprite">🛡️</div>
+                <p>WARRIOR</p>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="character">
+                <div class="sprite">👾</div>
+                <p>SLIME</p>
+            </div>
+
+        </div>
+
+        <div class="letter-area">
+            <h3>AVAILABLE LETTERS</h3>
+
+            <div id="letterContainer" class="letter-container">
+            </div>
+
+                <!-- Area penyusunan kata -->
+    <h3>YOUR WORD</h3>
+
+    <div id="selectedWord" class="selected-word">
+        -
+    </div>
+
+    <div class="word-buttons">
+        <button id="deleteButton">HAPUS</button>
+        <button id="clearButton">CLEAR</button>
+        <button id="attackButton">ATTACK</button>
+    </div>
+
+            <p id="timerText">TIME: 20</p>
+
+            <p id="arenaMessage">
+                Susun kata untuk menyerang musuh!
+            </p>
+        </div>
+
+    </section>
+
+    </main>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
