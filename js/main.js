@@ -168,8 +168,9 @@ function generateLetters() {
         return Math.random() - 0.5;
     });
 
-    displayLetters();
-}
+        displayLetters();
+
+        testWordGenerator();}
 
 // Menampilkan huruf di halaman
 function displayLetters() {
@@ -478,4 +479,62 @@ function loadArena() {
 
     arenaMessage.textContent =
         "Kalahkan " + currentEnemy.name + "!";
+}
+
+// Menghitung jumlah kemunculan setiap huruf
+function getLetterCounts(letters) {
+    const counts = {};
+
+    letters.forEach(function(letter) {
+        counts[letter] = (counts[letter] || 0) + 1;
+    });
+
+    return counts;
+}
+
+// Memeriksa apakah sebuah kata bisa dibentuk
+function canBuildWord(word, availableLetters) {
+
+    const availableCounts = getLetterCounts(availableLetters);
+    const wordCounts = getLetterCounts(word.split(""));
+
+    for (const letter in wordCounts) {
+
+        if (!availableCounts[letter]) {
+            return false;
+        }
+
+        if (wordCounts[letter] > availableCounts[letter]) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// Mencari semua kata yang bisa dibentuk
+function findPossibleWords(letters) {
+
+    const dictionary = wordDictionary[selectedGameLanguage];
+
+    const possibleWords = dictionary.filter(function(word) {
+
+        return canBuildWord(word, letters);
+
+    });
+
+    // Menghilangkan kata duplikat
+    return [...new Set(possibleWords)];
+}
+
+// Pengujian pemeriksa kombinasi kata
+function testWordGenerator() {
+
+    const results = findPossibleWords(currentLetters);
+
+    console.log("Huruf di arena:", currentLetters);
+
+    console.log("Kata yang bisa dibentuk:", results);
+
+    console.log("Jumlah kata:", results.length);
 }
