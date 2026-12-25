@@ -13,6 +13,11 @@ const backButton = document.getElementById("backButton");
 // Mengambil elemen arena
 const letterContainer = document.getElementById("letterContainer");
 const arenaMessage = document.getElementById("arenaMessage");
+const timerText = document.getElementById("timerText");
+const gameTitle = document.getElementById("gameTitle");
+
+const enemyNameDisplay = document.getElementById("enemyName");
+const enemySpriteDisplay = document.getElementById("enemySprite");
 
 // Mengambil elemen HP
 const playerHealth = document.getElementById("playerHealth");
@@ -38,12 +43,25 @@ let testWord = "";
 // Menyimpan kata yang sudah digunakan
 let usedWords = [];
 
-// Data HP
+// Data HP pemain
 let playerHp = 100;
-let enemyHp = 100;
-
 const maxPlayerHp = 100;
-const maxEnemyHp = 100;
+
+// Data arena
+let currentArena = 1;
+let enemyHp = 100;
+let maxEnemyHp = 100;
+let currentEnemy = null;
+
+// Pengaturan timer
+let timeLeft = 20;
+const attemptTime = 20;
+
+// Pengaturan serangan musuh
+const enemyAttackDamage = 10;
+
+// Menyimpan interval timer
+let timerInterval = null;
 
 // Ketika tombol Play diklik
 playButton.addEventListener("click", function() {
@@ -69,24 +87,30 @@ backButton.addEventListener("click", function() {
 
 // Fungsi memulai game
 function startGame(language) {
+
     selectedGameLanguage = language;
 
+    currentArena = 1;
     playerHp = maxPlayerHp;
-    enemyHp = maxEnemyHp;
-
-updateHealthBars();
-    
-    usedWords = [];
 
     languageMenu.classList.add("hidden");
     gameScreen.classList.remove("hidden");
 
-    // Membuat huruf untuk arena
-    generateLetters();
+    updateHealthBars();
 
-    arenaMessage.textContent =
-    "Kata uji sementara: " + testWord;
+    loadArena();
 }
+
+// Berpindah ke arena berikutnya
+function nextArena() {
+
+    stopTimer();
+
+    currentArena++;
+
+    loadArena();
+}
+
 
 // Generator huruf acak
 function generateLetters() {
@@ -248,15 +272,39 @@ attackButton.addEventListener("click", function() {
     // Memperbarui tampilan HP
     updateHealthBars();
 
-    // Menampilkan hasil serangan
-    if (enemyHp <= 0) {
-        arenaMessage.textContent =
-            "Musuh berhasil dikalahkan! Damage: " + damage;
+        // Mengatur ulang timer setelah serangan valid
+    if (enemyHp > 0) {
+        startTimer();
     } else {
-        arenaMessage.textContent =
-            "Serangan berhasil! " + word +
-            " memberikan " + damage + " damage!";
+        stopTimer();
     }
+
+    // Menampilkan hasil serangan
+  if (enemyHp <= 0) {
+
+    stopTimer();
+
+    arenaMessage.textContent =
+        currentEnemy.name + " berhasil dikalahkan!";
+
+    selectedLetters = [];
+
+    displaySelectedWord();
+    displayLetters();
+
+    // Berpindah arena setelah jeda
+    setTimeout(function() {
+        nextArena();
+    }, 2000);
+
+    return;
+
+} else {
+
+    arenaMessage.textContent =
+        "Serangan berhasil! " + word +
+        " memberikan " + damage + " damage!";
+}
 
     // Mengosongkan susunan kata
     selectedLetters = [];
@@ -324,4 +372,110 @@ function updateHealthBars() {
 
     enemyHpText.textContent =
         enemyHp + " / " + maxEnemyHp + " HP";
+}
+// Memperbarui tampilan timer
+function updateTimerDisplay() {
+    timerText.textContent = "TIME: " + timeLeft;
+}
+
+// Menghentikan timer
+function stopTimer() {
+    if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+}
+
+// Memulai timer
+function startTimer() {
+    stopTimer();
+
+    timeLeft = attemptTime;
+    updateTimerDisplay();
+
+    timerInterval = setInterval(function() {
+
+        timeLeft--;
+
+        updateTimerDisplay();
+
+        // Jika waktu habis
+        if (timeLeft <= 0) {
+            stopTimer();
+            enemyAttack();
+        }
+
+    }, 1000);
+}
+
+// Musuh menyerang pemain
+function enemyAttack() {
+
+    // Jika musuh sudah kalah, jangan menyerang
+    if (enemyHp <= 0) {
+        return;
+    }
+
+    // Mengurangi HP pemain
+    playerHp = Math.max(
+        0,
+        playerHp - enemyAttackDamage
+    );
+
+    // Memperbarui tampilan HP
+    updateHealthBars();
+
+    // Memeriksa apakah pemain kalah
+    if (playerHp <= 0) {
+
+        stopTimer();
+
+        arenaMessage.textContent =
+            "GAME OVER! HP kamu habis!";
+
+        return;
+    }
+
+    // Jika pemain masih hidup
+    arenaMessage.textContent =
+        "Waktu habis! Musuh menyerang dan memberikan " +
+        enemyAttackDamage + " damage!";
+
+    // Memulai percobaan berikutnya
+    startTimer();
+}
+
+// Memulai arena berdasarkan nomor arena
+function loadArena() {
+
+    // Mengambil data musuh
+    const enemyIndex = (currentArena - 1) % enemyData.length;
+
+    currentEnemy = enemyData[enemyIndex];
+
+    // Mengatur HP musuh
+    maxEnemyHp = currentEnemy.hp;
+    enemyHp = maxEnemyHp;
+
+    // Memperbarui informasi arena
+    gameTitle.textContent = "ARENA " + currentArena;
+
+    enemyNameDisplay.textContent = currentEnemy.name;
+    enemySpriteDisplay.textContent = currentEnemy.sprite;
+
+    // Memperbarui HP
+    updateHealthBars();
+
+    // Membuat kumpulan huruf baru
+    selectedLetters = [];
+    usedWords = [];
+
+    generateLetters();
+    displaySelectedWord();
+
+    // Memulai timer
+    startTimer();
+
+    arenaMessage.textContent =
+        "Kalahkan " + currentEnemy.name + "!";
 }
